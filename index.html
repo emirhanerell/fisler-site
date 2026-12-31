@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafcfc">
+<title>Fişler: fiş fotoğrafından masraf Excel’i</title>
+<meta name="description" content="Yazar kasa fişinin fotoğrafını çek; tarih, fiş no, KDV ve tutar masraf Excel’ine yazılsın. Fişler telefonundan çıkmaz.">
+<meta name="robots" content="noindex"><!-- satışa çıkınca bu satır silinecek -->
+<meta property="og:title" content="Fişler: fişi çek, masraf Excel’in hazır"><meta property="og:description" content="Yazar kasa fişini telefonun okur, Excel’e yazar."><meta property="og:type" content="website"><meta property="og:image" content="https://emirhanerell.github.io/fisler-site/foto/onizleme.jpg">
+<link rel="icon" href="simge-180.png"><link rel="apple-touch-icon" href="simge-180.png">
+<link rel="preload" as="image" href="foto/giris-1.jpg">
+<style>
+@font-face{font-family:Figtree;src:url(figtree-latin.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-latin-ext.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{color-scheme:light;--zemin:#fafcfc;--acik:#eef4f4;--gri:#e1e6e6;--koyuGri:#a9b5b3;--siyah:#131414;--antrasit:#222424;--soluk:#575b5b;--sari:#ffe14d;--k:16px;--kay:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--siyah);font:400 16px/1.5 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%}
+h2{font-weight:500;font-size:26px;line-height:1.2}h3{font-weight:500;font-size:20px;line-height:1.2}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #4a90e2;outline-offset:2px}svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.ok{width:14px;height:14px}
+.hap{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:99px;background:var(--sari);color:var(--siyah);line-height:1;transition:background .15s;white-space:nowrap}.hap:hover{background:#f5d42e}
+.uzun{min-width:197px;justify-content:space-between}
+.kutu{display:inline-flex;align-items:center;justify-content:space-between;gap:56px;height:48px;padding:0 24px;background:var(--siyah);color:var(--acik);line-height:1;transition:background .15s;white-space:nowrap}.kutu:hover{background:#3b3f3e}.kutu.s{background:var(--sari);color:var(--siyah)}.kutu.s:hover{background:#f5d42e}
+.kare{width:32px;height:32px;background:var(--gri);display:grid;place-items:center;transition:background .15s;color:var(--siyah);flex:none}a:hover .kare,.kare:hover{background:var(--koyuGri)}.kare.y{border-radius:50%}
+
+/* üst menü: girişin üstünde saydam, sonra beyaz */
+.ust{position:fixed;inset:0 0 auto;z-index:20;height:56px;padding:0 var(--k);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--zemin);transition:background .15s,color .15s}
+.ust.saydam:not(.acik){background:#fafcfc00;color:var(--zemin)}.ust>div{display:flex;align-items:center}.ust>div:last-child{justify-content:flex-end;gap:16px}
+.ust .m{height:32px;padding:0 16px;border-radius:99px;display:inline-flex;align-items:center;transition:background .15s}.ust .m:hover,.ust .m[aria-expanded=true]{background:#8f9a9833}
+.ad{font-size:29px;font-weight:700;letter-spacing:-.055em;line-height:1}.cerceve{background:none;color:inherit;border:1px solid #d6dddc}.ust.saydam:not(.acik) .cerceve{border-color:currentColor}.cerceve:hover{background:#8f9a9833}
+.panel{position:fixed;inset:56px 0 auto;z-index:19;background:var(--zemin);border-bottom:4px solid var(--sari);padding:28px 32px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px 16px;transition:opacity .25s,transform .35s var(--kay),visibility .25s;transform:translateY(-14px);opacity:0;visibility:hidden}.panel.acik{transform:none;opacity:1;visibility:visible}
+.panel p{font-size:14px;color:var(--soluk);margin-bottom:14px}.panel a{display:block;padding:8px 0;font-weight:500}.panel a span{display:block;font-weight:400;font-size:14px;color:var(--soluk);line-height:1.33}.panel a:hover{text-decoration:underline;text-underline-offset:4px}.panel a:hover span{text-decoration:none}
+.perde{position:fixed;inset:0;z-index:18;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:#13141433;opacity:0;pointer-events:none;transition:opacity .3s}.panel.acik~.perde{opacity:1}
+
+.sekme{position:fixed;z-index:12;top:64px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;transition:transform .3s ease-out}.sekme.git{transform:translateY(-130px)}
+.sekme div{position:relative;pointer-events:auto;background:var(--acik);border-radius:99px;padding:5px;display:grid;grid-template-columns:repeat(3,140px);color:var(--soluk)}
+.sekme i{position:absolute;top:5px;bottom:5px;left:5px;width:140px;border-radius:99px;background:var(--sari);transition:transform .35s var(--kay);transform:translateX(calc(var(--s,0)*100%))}
+.sekme button{position:relative;height:44px;text-align:center;font-size:14px;line-height:1.15;font-weight:500;transition:color .15s}.sekme span{display:block;font-size:12px;font-weight:400;margin-top:1px}.sekme [aria-pressed=true]{color:var(--siyah)}
+
+.giris{position:relative;height:100svh;min-height:640px;max-height:1200px;background:#2a2d24;color:var(--zemin);overflow:hidden}
+.giris figure,.giris figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.giris figure{transition:opacity .6s}.giris figure:not(.on){opacity:0}
+.giris::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 62%,#0009),linear-gradient(#0005,#0000 18%),linear-gradient(90deg,#0004,#0000 55%)}
+.soz{position:absolute;z-index:2;left:var(--k);top:50%;transform:translateY(-55%);width:580px;max-width:calc(100% - 32px);padding:20px;border-radius:16px;display:grid}
+.soz>div{grid-area:1/1;transition:opacity .35s,visibility .35s;opacity:0;visibility:hidden}.soz>.on{opacity:1;visibility:visible}
+.rozet{display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 9px;border-radius:99px;background:#fafcfc59;font-size:12px;line-height:1;margin-bottom:15px}.rozet svg{width:11px;height:11px;stroke-width:2.4}
+h1,.soz h2{text-wrap:balance;font-size:58px;line-height:60px;letter-spacing:-.01em;font-weight:500}.soz p{font-size:26px;line-height:1.2;margin:8px 0 32px}
+.altserit{position:absolute;z-index:2;left:36px;right:0;bottom:32px;display:grid;grid-template-columns:285px 1fr;gap:16px;align-items:center}.altserit p{font-size:20px;line-height:1}
+.altserit ul{display:flex;gap:44px;overflow:hidden;margin-right:84px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 60px),#0000);mask:linear-gradient(90deg,#000 calc(100% - 60px),#0000);white-space:nowrap;font-size:19px;font-weight:600;letter-spacing:-.01em}.altserit li{flex:none;display:flex;align-items:center;gap:8px}.altserit svg{width:21px;height:21px;stroke-width:1.9}
+
+.kisim{padding:80px var(--k) 40px}.kisim>h2{max-width:480px}.kisim>p{font-size:20px;line-height:1.33;color:var(--soluk);max-width:480px;margin-top:8px}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.tas{position:relative;height:560px;background:var(--acik);padding:16px;overflow:hidden;display:block}.tas h3{max-width:392px;margin-bottom:8px;position:relative;z-index:2}.tas .kare{position:relative;z-index:2}.tas.gen{grid-column:1/-1}.tas>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tas.f{color:var(--zemin)}.tas.f::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 62% 78% at 0 0,#131414d9,#13141400)}.tas.f .orta{z-index:2}
+.orta{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);color:var(--siyah);font-weight:500}
+/* siyah şerit */
+.siyah{grid-column:1/-1;height:400px;background:var(--siyah);color:var(--sari);position:relative;display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(34px,5.14vw,84px);line-height:1.1;letter-spacing:-.025em;font-weight:500}
+.siyah .kutu{position:absolute;right:16px;bottom:16px;letter-spacing:0;font-weight:400;font-size:16px}
+.donen{width:144px;height:144px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px}.donen i{height:7px;background:var(--sari);width:62px}
+
+/* kart 1: fiş + altındaki ölçü */
+.fis1{width:342px}.fis1 .g{background:var(--antrasit);color:var(--zemin);padding:20px 22px 34px;font:500 15px/1.75 ui-monospace,Menlo,Consolas,monospace;background-image:linear-gradient(#ffffff12 50%,#0000 50%);background-size:100% 104px;-webkit-mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/19px 100%;mask:conic-gradient(from -45deg at 50% 100%,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/19px 100%}
+.fis1 .g b{display:block;color:var(--sari);font:700 24px/1.2 Figtree;margin-bottom:20px;letter-spacing:-.02em}.fis1 .g span{display:flex;justify-content:space-between}
+.olcu{width:296px;margin:4px auto 0;display:grid;gap:4px}.olcu>div{background:#fff;padding:13px 16px;display:flex;justify-content:space-between}.olcu .c{display:block}.olcu .c span{display:flex;justify-content:space-between}.olcu em{font-style:normal;color:var(--soluk);font-weight:400}.cizgi{display:block;height:6px;background:var(--gri);margin-top:10px}.cizgi i{display:block;height:100%;width:100%;background:var(--siyah);transform-origin:0 0}
+/* kart 2: liste */
+.lst{width:372px;display:grid;gap:4px}.lst .b{display:grid;grid-template-columns:1fr 60px;gap:4px;font-size:19px}.lst .b span{background:var(--antrasit);color:var(--zemin);height:62px;display:flex;align-items:center;padding:0 22px}.lst .b span+span{justify-content:center;padding:0}.lst .r{background:#fff;height:62px;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:16px}.lst .r span:first-child{flex:1}
+/* fotoğraflı kart: tek onay */
+.onay{width:410px;max-width:calc(100% - 32px)}.onay .u{background:var(--acik);padding:22px 24px 26px}.onay .u strong{display:block;font-weight:500;font-size:28px;line-height:1.15}.onay .u strong small{font-size:14px;font-weight:400}.onay .u p{font-size:28px;line-height:1.15;margin-bottom:58px}.onay .u span{display:flex;gap:10px;align-items:center;font-weight:400;margin-top:8px}.onay .d{margin-top:4px;height:64px;border-radius:32px;background:var(--sari);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+/* makara */
+.mak{display:flex;gap:0;font-size:28px;height:78px}.mak>div{overflow:hidden;height:78px;background:#fff}.mak>div>div>span{height:78px;display:flex;align-items:center;justify-content:center}.mak .y{width:78px;border-radius:50%;background:var(--siyah);color:var(--sari);font-size:20px}.mak .t{width:176px}.mak .e{width:148px;border-radius:39px;font-size:23px}
+/* excel'e yazılıyor */
+.yaz{width:340px}.yaz .b{background:#fff;padding:20px 20px 18px;font-size:21px;display:flex;justify-content:space-between;align-items:center}.yaz .b em{font-style:normal;font-size:14px;background:var(--gri);padding:3px 9px}.yaz .p{height:7px;background:var(--gri)}.yaz .p i{display:block;height:100%;background:var(--sari);transform-origin:0 0}.yaz .s{height:54px;overflow:hidden;background:#fff}.yaz .s span{height:54px;display:flex;align-items:center;gap:12px;padding:0 20px;font-weight:400}.yaz .s span b{margin-left:auto;font-weight:400}
+.bant{display:grid;grid-template-columns:100px 1.1fr 1fr 1.1fr;width:620px;max-width:calc(100% - 32px);background:var(--acik);height:72px;align-items:center}.bant>*{padding:0 20px}.bant>b{background:#5d6665;color:#fff;height:100%;display:grid;place-items:center;font-weight:500;font-size:19px}.bant span{display:flex;gap:10px;align-items:center}.bant .cizgi{height:6px;margin-top:6px}
+
+.sariB{background:var(--sari)}.akan{height:500px;padding:16px var(--k);display:grid;grid-template-columns:44.2% 1fr;overflow:hidden}.akan h2{max-width:400px;margin-bottom:32px}.akan .w{position:relative;height:500px;margin-top:-16px;overflow:hidden}.akan ul{font-size:78px;line-height:72px;letter-spacing:-.017em;font-weight:500;white-space:nowrap}
+.kim{padding:96px 0 96px var(--k);display:grid;grid-template-columns:344px 1fr;gap:16px}.kim .y{display:flex;flex-direction:column;justify-content:space-between}.kim .y>div:first-child{display:grid;width:288px}.kim .y p.a{font-size:20px;line-height:1.2;font-weight:500;margin-bottom:12px}.kim .y .z{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s}.kim .y .z.on{opacity:1;visibility:visible}.kim .z span{color:#6b7070;display:block}.oklar{display:flex;gap:8px}.oklar .kare:disabled{background:var(--acik);color:var(--koyuGri);cursor:default}
+.raf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--k)}.raf::-webkit-scrollbar{display:none}.raf figure{position:relative;flex:0 0 min(573px,82vw);aspect-ratio:1;scroll-snap-align:start;background:var(--acik)}.raf img{width:100%;height:100%;object-fit:cover}.raf figcaption{position:absolute;left:16px;top:16px;display:flex;gap:8px;font-size:14px;line-height:14px;font-weight:500}.raf figcaption span{background:var(--sari);padding:12px 32px}.raf figcaption span+span{border-radius:99px;padding:12px 16px}
+.cagri{height:144px;padding:0 var(--k);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.uclu{padding:40px var(--k) 80px}.uclu>div{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.uclu a{display:block}.uclu .r{position:relative;height:604px;overflow:hidden;background:var(--acik);margin-bottom:16px;display:block}.uclu .r img{width:100%;height:100%;object-fit:cover}.uclu p{font-size:14px;line-height:1.33;max-width:288px;margin:8px 0 16px}
+/* zebra: şeritler yukarıdan aşağı sırayla kapanır */
+.serit{position:absolute;inset:0;pointer-events:none;overflow:hidden}.serit i{position:absolute;left:0;right:0;height:calc(100%/var(--n) + .5px);top:calc(var(--i)*100%/var(--n));background:var(--acik);transform:scaleY(0);transform-origin:50% 0;transition:transform .15s ease-out calc(var(--i)/var(--n)*.2s)}.serit i:nth-child(odd){background:var(--sari)}
+@media(hover:hover){.uclu a:hover .serit i{transform:none}}.uclu a:focus-visible .serit i{transform:none}
+.siparis{background:var(--acik);margin:0 var(--k);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.siparis ol{margin-top:22px;max-width:392px}.siparis ol li{padding:14px 0;border-top:1px solid #cfd8d6}
+.fiyat{font-size:74px;font-weight:500;letter-spacing:-.025em;line-height:1.05;margin-top:32px}.fiyat small{display:block;font-size:20px;letter-spacing:0;color:var(--soluk);font-weight:400;margin-top:8px}
+form{background:var(--zemin);padding:24px;display:grid;gap:18px}label{display:grid;gap:7px;font-weight:500}input,select,textarea{font:inherit;font-weight:400;width:100%;height:54px;padding:0 15px;border:0;border-bottom:1.5px solid #8c9694;border-radius:0;background:var(--acik);color:inherit;-webkit-appearance:none;appearance:none}textarea{height:100px;padding:14px 15px;resize:vertical}
+.sec{position:relative}.sec::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}form small{color:var(--soluk);font-size:14px}#sonuc{white-space:pre-wrap;background:var(--acik);padding:16px;font-size:15px}
+.sorular{padding:80px var(--k);display:grid;grid-template-columns:1fr 1fr;gap:16px}details{border-top:1px solid var(--gri)}details:last-child{border-bottom:1px solid var(--gri)}summary{list-style:none;cursor:pointer;padding:18px 0;font-size:20px;line-height:1.2;font-weight:500;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:.9;font-weight:400}details[open] summary::after{content:"–"}details p{color:var(--soluk);padding:0 40px 22px 0;max-width:36em}
+.bil{min-height:212px;padding:32px var(--k);display:grid;grid-template-columns:44.2% 1fr;align-items:center}.bil ul{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.bil li b{display:block;font-size:20px;line-height:1.2;font-weight:500;margin-bottom:4px}.bil li{font-size:14px;line-height:1.33}
+footer{background:var(--siyah);color:var(--sari);padding:64px var(--k) 0;overflow:hidden}.sut{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;min-height:230px;font-size:14px;line-height:1.33}.sut p{font-size:16px;line-height:1;margin-bottom:12px}.sut a{display:block;width:max-content;padding:4px 0}.sut a:hover{text-decoration:underline;text-underline-offset:3px}#alt{display:grid;gap:8px;align-content:start;font-size:16px}
+footer .dev{font-size:47.5vw;font-weight:700;letter-spacing:-.065em;line-height:1.2;margin:-.08em 0 -.03em -.04em;white-space:nowrap}
+.balon{position:fixed;z-index:11;right:16px;bottom:16px;width:52px;height:52px;border-radius:50% 26% 50% 50%;background:#fff;box-shadow:0 4px 18px #1314142b;display:grid;place-items:center;font-size:20px;font-weight:700}
+
+@media(prefers-reduced-motion:no-preference){
+.siyah .donen i{animation:dns 5s calc(var(--i)*55ms) var(--kay) infinite}@keyframes dns{0%,38%,100%{width:62px}50%,88%{width:132px}}
+.oynar .cizgi i{animation:dol 6s ease-in-out infinite}@keyframes dol{0%,12%{transform:scaleX(0)}45%,100%{transform:none}}
+.oynar .r{animation:ac 7s calc(var(--i)*170ms) var(--kay) infinite both}@keyframes ac{0%,6%{opacity:0;transform:translateY(-22px)}14%,86%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-10px)}}
+.oynar .d{animation:onay 5s steps(1) infinite}@keyframes onay{0%{background:var(--antrasit);color:#fff}36%,100%{background:var(--sari);color:var(--siyah)}}
+.oynar .mak>div>div{animation:mak 6s var(--kay) infinite}@keyframes mak{0%,40%,100%{transform:none}50%,90%{transform:translateY(-78px)}}
+.oynar .p i{animation:dol2 2s ease-out infinite}@keyframes dol2{0%,15%{transform:scaleX(0)}75%,100%{transform:none}}.oynar .s div{animation:yaz 6s var(--kay) infinite}@keyframes yaz{0%,29%{transform:none}33%,62%{transform:translateY(-54px)}66%,96%{transform:translateY(-108px)}100%{transform:translateY(-162px)}}
+.akan ul{animation:ak 16s linear infinite}@keyframes ak{to{transform:translateY(-50%)}}.akan .w:hover ul{animation-play-state:paused}
+.oynar:not(.gor) *{animation-play-state:paused!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1100px){.sut{grid-template-columns:1fr 1fr}.bil{grid-template-columns:1fr;gap:24px}.uclu .r{height:44vw}}
+@media(max-width:800px){.ust{grid-template-columns:1fr auto}.ust>div:first-child{display:none}.ust .cerceve{display:none}.sekme{padding:0 6px}.sekme div{width:100%;grid-template-columns:repeat(3,1fr)}.sekme i{width:calc((100% - 10px)/3)}.sekme button{height:36px}.sekme span{display:none}
+.giris{min-height:640px;background:#23260f}.giris figure{top:auto;bottom:0;height:66%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}.giris figure img{object-position:var(--x,84%) 50%}.giris::after{background:linear-gradient(#0000 72%,#000b),linear-gradient(#0007,#0000 42%)}.soz{top:118px;transform:none;padding:4px}h1,.soz h2{font-size:40px;line-height:42px}.soz p{font-size:20px;margin-bottom:22px}.altserit{left:20px;grid-template-columns:1fr;bottom:22px}.altserit ul{gap:26px;font-size:17px}
+.izgara,.siparis,.sorular{grid-template-columns:minmax(0,1fr)}.tas{height:384px}.tas h3{font-size:18px}.orta{top:60%}.orta{transform:translate(-50%,-50%) scale(.8)}.orta.onay{transform:translate(-50%,-50%) scale(.84);width:370px;max-width:none}.orta.bant{transform:translate(-50%,-50%)}.siyah{height:400px;flex-direction:column;font-size:42px;gap:0;padding-bottom:64px}.donen{height:120px;scale:.8}.siyah .kutu{gap:28px}
+.bant{grid-template-columns:62px 1fr auto;height:62px}.bant>*{padding:0 12px}.bant>b{font-size:15px}.bant>:nth-child(3){display:none}
+.akan{grid-template-columns:minmax(0,1fr);height:560px;gap:24px}.akan .w{height:360px;margin:0}.akan ul{font-size:44px;line-height:46px}.kim{grid-template-columns:minmax(0,1fr);padding:72px 0 72px var(--k);gap:24px}.kim .y{gap:20px}.cagri{height:auto;padding-block:32px;flex-direction:column;align-items:flex-start}.uclu>div{grid-template-columns:minmax(0,1fr);gap:40px}.uclu .r{height:auto;aspect-ratio:3/4}.bil ul{grid-template-columns:1fr 1fr}.sut{grid-template-columns:1fr 1fr;gap:32px}#alt{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<svg style="display:none">
+<symbol id="ok" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol><symbol id="geri" viewBox="0 0 24 24"><path d="M21 12H3M10 5l-7 7 7 7"/></symbol><symbol id="tik" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="yakit" viewBox="0 0 24 24"><path d="M5 20V5h9v15M3.5 20h12M7.5 8.5h4v3.5h-4zM14 12h2.5v4.5a1.7 1.7 0 0 0 3.4 0V9L17 6"/></symbol><symbol id="yemek" viewBox="0 0 24 24"><path d="M7 4v16M4.5 4v4.5a2.5 2.5 0 0 0 5 0V4M17 20v-6.5h-2.5V8c0-2.5 1-4 2.5-4z"/></symbol><symbol id="otopark" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16.5v-9h2.8a2.7 2.7 0 0 1 0 5.4H10"/></symbol><symbol id="yol" viewBox="0 0 24 24"><path d="M9 4 5 20M15 4l4 16M12 5v2.5M12 11v2.5M12 17v2.5"/></symbol><symbol id="market" viewBox="0 0 24 24"><path d="M5 8.5h14L18 20H6zM9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol><symbol id="kalem" viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z"/></symbol><symbol id="kargo" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4zM4 8l8 4 8-4M12 12v8.5"/></symbol><symbol id="yatak" viewBox="0 0 24 24"><path d="M4 19V6M4 15.5h16V19M20 15.5V12a2 2 0 0 0-2-2h-7v5.5"/></symbol><symbol id="takvim" viewBox="0 0 24 24"><path d="M4.5 6h15v14h-15zM4.5 10.5h15M8.5 3.5V8M15.5 3.5V8"/></symbol>
+</svg>
+<nav class="ust saydam" id="ust"><div><button class="m" id="urun" aria-expanded="false" aria-controls="panel">Ürün</button><a class="m" href="#kimler">Kimler için</a><a class="m" href="#okur">Neleri okur</a><a class="m" href="#sorular">Sorular</a></div><a class="ad" href="#bas" aria-label="Fişler, başa dön">fişler</a><div><a class="hap cerceve" data-yaz href="#siparis">Bize yaz</a><a class="hap" href="#siparis">Sipariş ver</a></div></nav>
+<div class="panel" id="panel"><div><p>Okuma</p><a href="#nasil">Fişi okur<span>Tarih, fiş no, KDV ve tutar</span></a><a href="#sorar">Emin değilse sorar<span>Silik yeri tahmin edip geçmez</span></a></div><div><p>Excel</p><a href="#excel">Listeyi kendisi doldurur<span>Net ve KDV formülle hesaplanır</span></a><a href="#kdv">KDV’yi ayırır<span>İki oranlı fiş iki satır olur</span></a></div><div><p>Gizlilik</p><a href="#gizli">Fişlerin sende kalır<span>Fotoğraf telefonundan çıkmaz</span></a><a href="#bilmen">İnternetsiz çalışır<span>Okuyucu bir kez iner</span></a></div><div><p>Kimler için</p><a href="#uclu">Tek kişi<span>Kendi masrafını yazanlar</span></a><a href="#uclu">Ekip<span>Herkesin Excel’i aynı düzende</span></a><a href="#uclu">Muhasebe<span>Elle yazmaya son</span></a></div></div>
+<div class="perde"></div>
+<div class="sekme" id="sekme"><div><i></i><button aria-pressed="true">Tek kişi<span>Kendi fişlerim</span></button><button aria-pressed="false">Ekip<span>Saha ve satış</span></button><button aria-pressed="false">Muhasebe<span>Ay sonu</span></button></div></div>
+
+<header class="giris" id="bas">
+  <figure class="on"><img src="foto/giris-1.jpg" alt=""></figure><figure style="--x:70%"><img src="foto/giris-2.jpg" alt="" loading="lazy"></figure><figure style="--x:76%"><img src="foto/giris-3.jpg" alt="" loading="lazy"></figure>
+  <div class="soz">
+    <div class="on"><span class="rozet"><svg><use href="#tik"/></svg>İnternetsiz de çalışır</span><h1>Fişi çek, masraf Excel’in hazır</h1><p>Tarihi, fiş noyu, KDV’yi ve tutarı okur. Emin olmadığını sorar.</p><a class="hap uzun" href="#siparis">Sipariş ver <svg class="ok"><use href="#ok"/></svg></a></div>
+    <div><span class="rozet"><svg><use href="#tik"/></svg>Herkes kendi telefonunda</span><h2>Yolda alınan fiş yolda biter</h2><p>Ekipten herkes fişini aldığı yerde çeker, Excel’ler aynı düzende gelir.</p><a class="hap uzun" href="#siparis">Sipariş ver <svg class="ok"><use href="#ok"/></svg></a></div>
+    <div><span class="rozet"><svg><use href="#tik"/></svg>Formüllü Excel</span><h2>Ay sonunda fiş yazmak yok</h2><p>Fişlerin yanında KDV’si ayrılmış, hazır bir tablo gelir.</p><a class="hap uzun" href="#siparis">Sipariş ver <svg class="ok"><use href="#ok"/></svg></a></div>
+  </div>
+  <div class="altserit"><p>Yazar kasa fişlerini okur</p><ul><li><svg><use href="#yakit"/></svg>Akaryakıt</li><li><svg><use href="#yemek"/></svg>Yemek</li><li><svg><use href="#market"/></svg>Market</li><li><svg><use href="#otopark"/></svg>Otopark</li><li><svg><use href="#yol"/></svg>Otoyol</li><li><svg><use href="#kalem"/></svg>Kırtasiye</li><li><svg><use href="#kargo"/></svg>Kargo</li><li><svg><use href="#yatak"/></svg>Konaklama</li></ul></div>
+</header>
+<main>
+<section class="kisim" id="nasil"><h2>Fişten Excel’e, arada yazmak yok</h2><p>Fotoğrafı çekersin, gözden geçirirsin, dosyayı gönderirsin</p>
+<div class="izgara">
+  <a class="tas oynar" href="#okur"><h3>Yazar kasa fişini okur, tarihi ve KDV’yi kendisi bulur</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta fis1"><div class="g"><b>Yıldız Petrol</b><span><i style="font-style:normal">TARİH</i>14.12.2026</span><span><i style="font-style:normal">FİŞ NO</i>0047</span><span><i style="font-style:normal">MOTORİN</i>%20</span></div><div class="olcu"><div>Toplam<span>1.200,00 <em>TL</em></span></div><div class="c"><span>200,00 TL <em>KDV % 20</em></span><span class="cizgi"><i></i></span></div></div></div></a>
+  <a class="tas oynar" href="#siparis" id="excel"><h3>Ayın bütün fişleri tek listede, toplamı hazır</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta lst"><div class="b"><span>Aralık</span><span>+</span></div><div class="r" style="--i:0"><span>Yıldız Petrol</span><svg><use href="#yakit"/></svg><span>1.200,00 TL</span></div><div class="r" style="--i:1"><span>Merkez Otopark</span><svg><use href="#otopark"/></svg><span>180,00 TL</span></div><div class="r" style="--i:2"><span>Çınar Kafe</span><svg><use href="#yemek"/></svg><span>265,00 TL</span></div></div></a>
+  <div class="siyah oynar" id="gizli"><span>Fiş girer.</span><span class="donen" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></span><span>Excel çıkar.</span><a class="kutu s" href="#sorular">Fişlerin telefonunda kalır <svg class="ok"><use href="#ok"/></svg></a></div>
+  <a class="tas gen f oynar" href="#sorular" id="sorar"><img src="foto/masa.jpg" alt="Lokanta masasında yemekler" loading="lazy"><h3>Silik yeri tahmin edip geçmez, sana sorar</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta onay"><div class="u"><strong>440,00 <small>TL</small></strong><p>Köşe Lokantası</p><span><svg><use href="#takvim"/></svg><mark style="background:var(--sari);padding:0 5px">15.12.2026</mark> doğru mu?</span><span><svg><use href="#yemek"/></svg>Yemek, KDV % 10</span></div><div class="d">Doğru, onayla <svg><use href="#ok"/></svg></div></div></a>
+  <a class="tas oynar" href="#okur" id="kdv"><h3>KDV’yi orana göre ayırır, iki oranlı fişi iki satıra böler</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta mak"><div class="y"><div><span>%20</span><span>%10</span></div></div><div class="t"><div><span>200,00</span><span>24,09</span></div></div><div class="e"><div><span>Yakıt</span><span>Yemek</span></div></div></div></a>
+  <a class="tas oynar" href="#siparis"><h3>Masraf Excel’ini kendisi doldurur, net tutarı formülle hesaplar</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta yaz"><div class="b">Excel’e yazılıyor<em>.xlsx</em></div><div class="p"><i></i></div><div class="s"><div><span><svg><use href="#yakit"/></svg>Yakıt<b>1.200,00 TL</b></span><span><svg><use href="#otopark"/></svg>Otopark<b>180,00 TL</b></span><span><svg><use href="#yemek"/></svg>Yemek<b>265,00 TL</b></span><span><svg><use href="#yakit"/></svg>Yakıt<b>1.200,00 TL</b></span></div></div></div></a>
+  <a class="tas gen f oynar" href="#okur"><img src="foto/yol.jpg" alt="Araba ön konsolunda fişler" loading="lazy"><h3>Dükkânı bir kez öğretirsin, sonraki fişte türünü hatırlar</h3><span class="kare"><svg class="ok"><use href="#ok"/></svg></span><div class="orta bant"><b>0047</b><span>Yıldız Petrol</span><span><svg><use href="#yakit"/></svg>Yakıt</span><div>1.200,00 TL<span class="cizgi"><i style="background:var(--sari)"></i></span></div></div></a>
+</div></section>
+<section class="sariB akan" id="okur"><div><h2>Hangi fişleri okur, hepsi burada</h2><a class="kutu" href="#bilmen">Okuyamadıkları <svg class="ok"><use href="#ok"/></svg></a></div><div class="w oynar"><ul><li>Akaryakıt</li><li>Yemek</li><li>Market</li><li>Otopark</li><li>Köprü ve otoyol</li><li>Kırtasiye</li><li>Hırdavat</li><li>Kargo</li><li>Konaklama</li><li>Eczane</li><li>Araç yıkama</li><li>Araç bakım</li></ul></div></section>
+<section class="kim" id="kimler"><div class="y"><div>
+  <div class="z on"><p class="a">Günde birkaç müşteri, her durakta bir fiş. Kahveyi içerken çekersin, ay sonunda çantanın dibinde fiş aramazsın.</p>Satış temsilcisi<span>Müşteriden müşteriye</span></div>
+  <div class="z"><p class="a">Yakıt, otoyol, otopark. Fiş daha pompadayken okunur, silinip gitmeden listeye girer.</p>Şoför<span>Bütün gün yolda</span></div>
+  <div class="z"><p class="a">Malzemeyi alıp işe dönersin. Hırdavat fişi iki KDV oranlıysa satırları kendisi ayırır.</p>Saha teknisyeni<span>Her gün başka adreste</span></div></div>
+  <div class="oklar"><button class="kare y" id="onceki" aria-label="Önceki" disabled><svg class="ok"><use href="#geri"/></svg></button><button class="kare y" id="sonraki" aria-label="Sonraki"><svg class="ok"><use href="#ok"/></svg></button></div></div>
+  <div class="raf" id="raf" tabindex="0" aria-label="Kimler için"><figure><img src="foto/kisi-satis.jpg" alt="Kafede elindeki fişe bakan satış temsilcisi" loading="lazy"><figcaption><span>Satış</span><span>Yolda</span></figcaption></figure><figure><img src="foto/kisi-sofor.jpg" alt="Kamyonetinin yanında fişini cebine koyan şoför" loading="lazy"><figcaption><span>Şoför</span><span>Direksiyonda</span></figcaption></figure><figure><img src="foto/kisi-saha.jpg" alt="Hırdavatçıda fişin fotoğrafını çeken teknisyen" loading="lazy"><figcaption><span>Saha ekibi</span><span>İş başında</span></figcaption></figure></div></section>
+<section class="sariB cagri"><h2>Bu ayın fişleriyle başla</h2><a class="kutu" href="#siparis">Sipariş ver <svg class="ok"><use href="#ok"/></svg></a></section>
+<section class="uclu" id="uclu"><h2>Tek kişiye de uyar, ekibe de</h2><div>
+  <a href="#siparis"><span class="r"><img src="foto/kart-tek.jpg" alt="Masada fişini düzelten biri" loading="lazy"><span class="serit" aria-hidden="true"><i style="--i:0;--n:24"></i><i style="--i:1;--n:24"></i><i style="--i:2;--n:24"></i><i style="--i:3;--n:24"></i><i style="--i:4;--n:24"></i><i style="--i:5;--n:24"></i><i style="--i:6;--n:24"></i><i style="--i:7;--n:24"></i><i style="--i:8;--n:24"></i><i style="--i:9;--n:24"></i><i style="--i:10;--n:24"></i><i style="--i:11;--n:24"></i><i style="--i:12;--n:24"></i><i style="--i:13;--n:24"></i><i style="--i:14;--n:24"></i><i style="--i:15;--n:24"></i><i style="--i:16;--n:24"></i><i style="--i:17;--n:24"></i><i style="--i:18;--n:24"></i><i style="--i:19;--n:24"></i><i style="--i:20;--n:24"></i><i style="--i:21;--n:24"></i><i style="--i:22;--n:24"></i><i style="--i:23;--n:24"></i></span></span><h3>Tek kişi</h3><p>Fişlerini çek, ay sonunda Excel’i şirketine gönder</p><span class="kare"><svg class="ok"><use href="#ok"/></svg></span></a>
+  <a href="#siparis"><span class="r"><img src="foto/kart-ekip.jpg" alt="Araç başında fişlerini toplayan ekip" loading="lazy"><span class="serit" aria-hidden="true"><i style="--i:0;--n:12"></i><i style="--i:1;--n:12"></i><i style="--i:2;--n:12"></i><i style="--i:3;--n:12"></i><i style="--i:4;--n:12"></i><i style="--i:5;--n:12"></i><i style="--i:6;--n:12"></i><i style="--i:7;--n:12"></i><i style="--i:8;--n:12"></i><i style="--i:9;--n:12"></i><i style="--i:10;--n:12"></i><i style="--i:11;--n:12"></i></span></span><h3>Ekip</h3><p>Herkes kendi telefonunda çeker, dosyalar aynı düzende gelir</p><span class="kare"><svg class="ok"><use href="#ok"/></svg></span></a>
+  <a href="#siparis"><span class="r"><img src="foto/kart-muhasebe.jpg" alt="Masasında çalışan muhasebeci" loading="lazy"><span class="serit" aria-hidden="true"><i style="--i:0;--n:4"></i><i style="--i:1;--n:4"></i><i style="--i:2;--n:4"></i><i style="--i:3;--n:4"></i></span></span><h3>Muhasebe</h3><p>Fişleri elle yazmak yerine KDV’si ayrılmış tabloyu al</p><span class="kare"><svg class="ok"><use href="#ok"/></svg></span></a></div></section>
+<section class="siparis" id="siparis"><div><h2>Sipariş ver</h2><div class="fiyat" id="fiyat" hidden></div><ol><li>Formu doldur, mesajın WhatsApp’ta hazır açılsın</li><li>Fiyatı ve ödeme bilgisini gönderelim</li><li>Ödemen gelince linkini atalım, ilk fişini çek</li></ol></div>
+  <form id="form">
+    <label>Ad soyad<input id="ad" autocomplete="name" required></label>
+    <label>Firma (varsa)<input id="firma" autocomplete="organization"></label>
+    <label>Kaç kişi kullanacak?<span class="sec"><select id="kisi"><option>1 kişi<option>2-5 kişi<option>6-20 kişi<option>20’den fazla</select></span></label>
+    <label>Eklemek istediğin<textarea id="not" placeholder="Ör. ayda 100 fişimiz oluyor"></textarea></label>
+    <button class="kutu">WhatsApp’ta gönder <svg><use href="#ok"/></svg></button>
+    <small>Bu sayfa yazdıklarını kaydetmez. Mesajı WhatsApp’ta sen gönderirsin.</small>
+    <div id="sonuc" role="status" hidden></div>
+  </form></section>
+<section class="sorular" id="sorular"><h2>Sık sorulanlar</h2><div>
+  <details open><summary>Hangi telefonda çalışır?</summary><p>iPhone’da iOS 16.4 veya üstü gerekir. Mağazadan indirilmez: linki açıp ana ekrana eklersin, uygulama gibi açılır.</p></details>
+  <details><summary>Yanlış okursa ne olur?</summary><p>Emin olmadığı alanı işaretler. Bütün alanları Excel’i almadan önce elle düzeltebilirsin. Göndermeden önce tutarlara bir göz atmanı öneririz.</p></details>
+  <details><summary>Telefonumu değiştirirsem?</summary><p>Fişler yalnız o telefonda durduğu için yeni telefona kendiliğinden geçmez. Değiştirmeden önce Excel’ini al.</p></details>
+  <details><summary>Fişin aslını saklamam gerekir mi?</summary><p>Evet. Uygulama masraf tablosunu hazırlar, fişin aslının yerine geçmez.</p></details>
+</div></section>
+<section class="sariB bil" id="bilmen"><h2>Almadan önce bilmen gerekenler</h2><ul><li><b>iOS 16.4</b>iPhone’da bu sürüm veya üstü gerekir</li><li><b>El yazısı</b>Elle doldurulmuş fişleri okuyamaz</li><li><b>% 8 ve % 18</b>Eski KDV oranlı fişleri okuyamaz</li><li><b>İnternetsiz</b>Okuyucu bir kez iner, sonra çalışır</li></ul></section>
+</main>
+<footer><div class="sut"><div id="alt"></div><div><p>Ürün</p><a href="#nasil">Fişten Excel’e</a><a href="#okur">Neleri okur</a><a href="#bilmen">Okuyamadıkları</a></div><div><p>Kimler için</p><a href="#kimler">Satış, şoför, saha</a><a href="#uclu">Tek kişi, ekip, muhasebe</a></div><div><p>Başla</p><a href="#siparis">Sipariş ver</a><a href="#sorular">Sorular</a></div></div><div class="dev" aria-hidden="true">fişler</div></footer>
+<a class="balon" data-yaz href="#sorular" aria-label="Soru sor">?</a>
+<script src="ayar.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), hepsi = s => [...document.querySelectorAll(s)];
+  if (AYAR.fiyat) { const n = document.createElement('small'); n.textContent = AYAR.fiyatNotu; $('fiyat').textContent = AYAR.fiyat; $('fiyat').append(n); $('fiyat').hidden = false; }
+  for (const m of [AYAR.satici, AYAR.adres, AYAR.vergi, AYAR.eposta]) if (m) { const s = document.createElement('span'); s.textContent = m; $('alt').append(s); }
+  if (AYAR.instagram) { const a = document.createElement('a'); a.href = 'https://instagram.com/' + AYAR.instagram; a.textContent = 'Instagram'; $('alt').append(a); }
+  if (AYAR.whatsapp) for (const a of hepsi('[data-yaz]')) a.href = 'https://wa.me/' + AYAR.whatsapp;
+
+  // üst menü ve sekmeler
+  const ust = $('ust'), panel = $('panel'), urun = $('urun');
+  const kaydi = () => { ust.classList.toggle('saydam', scrollY < 8); $('sekme').classList.toggle('git', scrollY > 60); };
+  addEventListener('scroll', kaydi, {passive: true}); kaydi();
+  const ac = v => { panel.classList.toggle('acik', v); ust.classList.toggle('acik', v); urun.setAttribute('aria-expanded', v); };
+  let kapa;
+  if (matchMedia('(hover: hover)').matches) for (const e of [urun, panel]) { e.addEventListener('mouseenter', () => { clearTimeout(kapa); ac(true); }); e.addEventListener('mouseleave', () => { kapa = setTimeout(() => ac(false), 140); }); }
+  urun.addEventListener('click', () => ac(matchMedia('(hover: hover)').matches || urun.getAttribute('aria-expanded') !== 'true'));
+  panel.addEventListener('click', e => e.target.closest('a') && ac(false));
+  addEventListener('keydown', e => e.key === 'Escape' && ac(false));
+  panel.addEventListener('focusout', e => e.relatedTarget && !panel.contains(e.relatedTarget) && ac(false));
+  const dugme = hepsi('#sekme button');
+  dugme.forEach((d, i) => d.addEventListener('click', () => {
+    $('sekme').querySelector('div').style.setProperty('--s', i);
+    dugme.forEach((x, j) => x.setAttribute('aria-pressed', i === j));
+    for (const s of ['.giris figure', '.soz>div']) hepsi(s).forEach((x, j) => x.classList.toggle('on', i === j));
+  }));
+
+  // akan liste iki kopya döner, görünmeyen kartların hareketi durur
+  const liste = document.querySelector('.akan ul'), bir = liste.innerHTML; liste.innerHTML = bir + bir.replaceAll('<li>', '<li aria-hidden="true">');
+  const goz = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('gor', e.isIntersecting)), {threshold: .15});
+  hepsi('.oynar').forEach(o => goz.observe(o));
+
+  // kimler için
+  const raf = $('raf'), yazi = hepsi('.kim .z'), kare = hepsi('#raf figure'); let sira = 0;
+  const yer = () => { const son = raf.scrollLeft + raf.clientWidth >= raf.scrollWidth - 4; sira = son ? kare.length - 1 : Math.round(raf.scrollLeft / (kare[0].offsetWidth + 16)); yazi.forEach((z, i) => z.classList.toggle('on', i === sira)); $('onceki').disabled = raf.scrollLeft < 4; $('sonraki').disabled = son; };
+  const kay = y => raf.scrollBy({left: y * (kare[0].offsetWidth + 16), behavior: 'smooth'});
+  raf.addEventListener('scroll', yer, {passive: true}); $('onceki').onclick = () => kay(-1); $('sonraki').onclick = () => kay(1); yer();
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const mesaj = ['Merhaba, Fişler için sipariş vermek istiyorum.', 'Ad: ' + v('ad'), v('firma') && 'Firma: ' + v('firma'),
+      'Kullanacak: ' + v('kisi'), v('not') && 'Not: ' + v('not')].filter(Boolean).join('\n');
+    if (AYAR.whatsapp) { location.href = 'https://wa.me/' + AYAR.whatsapp + '?text=' + encodeURIComponent(mesaj); return; }
+    $('sonuc').textContent = 'Taslak: WhatsApp numarası girilince şu mesaj açılacak.\n\n' + mesaj;
+    $('sonuc').hidden = false;
+  });
+}
+</script>
+</body>
+</html>
